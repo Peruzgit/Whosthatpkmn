@@ -1,0 +1,20 @@
+# Used ONLY on the hosting (Apache), where the whole project sits inside htdocs/.
+# Sends every address to the public/ folder, so the visitor sees /classic/ while the server
+# reads public/classic/. src/, data/, storage/ and tools/ can never be reached from the browser:
+# /data/pokemon.json becomes public/data/pokemon.json, which does not exist -> page 404.
+# (Locally ddev uses nginx with public/ as its root, and ignores this file.)
+
+Options -Indexes
+DirectoryIndex index.php
+ErrorDocument 404 /404.php
+
+RewriteEngine On
+RewriteBase /
+
+# "/classic" without the final slash -> "/classic/" (otherwise Apache would show /public/classic/)
+RewriteCond %{DOCUMENT_ROOT}/public/$1 -d
+RewriteRule ^(.+[^/])$ /$1/ [R=301,L]
+
+# everything else -> public/ (only once: requests already inside public/ are left alone)
+RewriteCond %{REQUEST_URI} !^/public/
+RewriteRule ^(.*)$ public/$1 [L]

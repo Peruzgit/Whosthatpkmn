@@ -1,0 +1,13 @@
+/* Silhouette minigame: a rounded "lens" with the zoomed silhouette, then the wrong guesses */
+.stage{position:relative;width:min(340px,82vw);aspect-ratio:1;margin:0 auto 18px;border-radius:28px;overflow:hidden;
+background:radial-gradient(circle at 50% 45%,#ffffff 0%,#d9dee8 50%,#9aa3b4 100%);
+box-shadow:0 0 0 6px var(--panel),0 0 0 8px var(--line),0 12px 40px #000a}
+.stage img{display:block;width:100%;height:100%;transform-origin:0 0;
+transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.stage.revealed{background:radial-gradient(circle at 50% 45%,#fff8e0 0%,#f6d77a 55%,#d39a35 100%)}
+.stage.revealed img{animation:reveal .8s both}
+@keyframes reveal{from{filter:brightness(0)}to{filter:none}}
+.stage.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+
+@media (prefers-reduced-motion:reduce){.stage img{transition:none}.stage.shake,.stage.revealed img{animation:none}}

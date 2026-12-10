@@ -1,0 +1,81 @@
+/* Shared by every minigame page: toolbar, status, result panel, hints, name search */
+
+.toolbar{display:flex;gap:8px;justify-content:center;margin:0 0 14px}
+#game[data-mode=daily] .only-practice{display:none}
+.practice-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-bottom:14px;color:var(--muted);font-weight:600}
+.practice-bar label{color:var(--text);margin-left:6px}
+
+.status{text-align:center;color:var(--muted);font-weight:600;margin:10px 0;min-height:1.2em}
+.status.error{color:#ff8a80}
+
+/* end of round */
+.result{text-align:center;background:var(--panel);border:2px solid var(--ok);border-radius:16px;padding:16px;
+margin:0 auto 16px;max-width:460px;animation:pop .35s both}
+.result.lost{border-color:var(--no)}
+.result img{width:96px;height:96px;image-rendering:pixelated}
+.result h2{margin:4px 0}
+.result p{margin:6px 0}
+/* statistics in the result panel */
+.stats dl{display:flex;justify-content:center;gap:clamp(10px,4vw,28px);margin:14px 0 6px}
+.stats dl div{text-align:center}
+.stats dd{margin:0;font-size:1.6rem;font-weight:800;line-height:1.1}
+.stats dt{font-size:.78rem;color:var(--muted);font-weight:600}
+.stats .chart-title{font-size:.85rem;color:var(--muted);font-weight:600;margin:12px 0 6px}
+.chart{display:grid;gap:3px;max-width:320px;margin:0 auto;text-align:left}
+.bar{display:grid;grid-template-columns:2.4em 1fr;align-items:center;gap:6px;font-size:.85rem;font-weight:700}
+.bar .k{text-align:right;color:var(--muted)}
+.bar .v{display:block;min-height:20px;background:#3a4050;border-radius:4px;padding:0 6px;text-align:right;color:#fff;line-height:20px}
+.bar.now .v{background:var(--ok)}
+.bar.now .k{color:var(--text)}
+.result .actions{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.result .kofi-line{margin:12px 0 0;font-size:.9rem}
+.result .kofi-line a{color:#7cc8ee;font-weight:700;text-decoration:none}
+.result .kofi-line a:hover{text-decoration:underline}
+.result .next{color:var(--muted);font-size:.95rem;font-weight:600}
+@keyframes pop{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:none}}
+
+.game-foot{text-align:center;margin-top:12px}
+button.ghost-text{background:none;border-color:transparent;color:var(--muted)}
+button.ghost-text:hover{color:var(--text);border-color:var(--line)}
+
+/* hints: locked -> ready (click to reveal) -> shown */
+.hints{margin:0 0 16px}
+.hints h2{font-size:1rem;color:var(--text);font-weight:700;text-align:center;margin:0 0 10px}
+#hints{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.hint{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;
+padding:12px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font:inherit;color:var(--text);min-height:84px}
+.hint b{font-size:.9rem;font-weight:700}
+.hint.locked{background:var(--panel-dim);border-style:dashed}
+.hint.locked span{color:var(--muted);font-size:.85rem}
+.hint.ready{cursor:pointer;border:2px dashed var(--part);background:#2a2618;border-radius:12px;padding:12px}
+.hint.ready span{color:var(--part);font-weight:700;font-size:.9rem}
+.hint.ready:hover,.hint.ready:focus-visible{background:#3a3218;border-style:solid;outline:none}
+.hint.shown{border:2px solid var(--part)}
+.hint.shown span{font-weight:700;font-size:1rem}
+.hint.new{animation:pop .4s both}
+.hint img{width:110px;height:110px;border-radius:14px;background:radial-gradient(circle,#f4f6fa 0%,#c8cfdb 60%,#9aa3b4 100%)}
+
+/* name search with suggestions */
+.search{position:relative;max-width:420px;margin:0 auto}
+.search input{width:100%;padding:12px 16px;font:inherit;font-size:1.05rem;border-radius:12px;border:2px solid var(--line);
+background:var(--panel);color:var(--text);outline:none}
+.search input:focus{border-color:var(--accent)}
+.search input::placeholder{color:#a3abba}
+.search ul{position:absolute;z-index:5;left:0;right:0;top:100%;margin:4px 0 0;padding:0;list-style:none;
+background:var(--panel);border:1px solid var(--line);border-radius:12px;max-height:300px;overflow:auto;box-shadow:0 10px 30px #0008}
+.search ul:empty{display:none}
+.search li{display:flex;align-items:center;gap:10px;padding:4px 12px;cursor:pointer;font-weight:600}
+.search li.sel,.search li:hover{background:#2b303c}
+.search li img{width:40px;height:40px;image-rendering:pixelated}
+
+/* wrong guesses as pills with the sprite (Silhouette, Anagram) */
+.tried{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;list-style:none;padding:0;margin:16px 0 0}
+.tried li{display:flex;align-items:center;gap:6px;padding:2px 12px 2px 4px;border-radius:999px;
+background:var(--panel);border:2px solid var(--no);font-weight:600}
+.tried li img{width:36px;height:36px;image-rendering:pixelated}
+.tried li.new{animation:pop .35s both}
+@media (prefers-reduced-motion:reduce){.tried li.new{animation:none}}
+
+/* help dialog */
+.chip{padding:1px 8px;border-radius:6px;color:#fff}
+.chip.ok{background:var(--ok)}.chip.part{background:var(--part)}.chip.no{background:var(--no)}

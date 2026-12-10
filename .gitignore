@@ -1,0 +1,7 @@
+# per-player data and the daily secret: never in version control
+storage/sessions/*
+storage/secret.key
+!storage/sessions/.gitkeep
+
+# folder prepared for the hosting by tools/build_deploy.sh
+build/

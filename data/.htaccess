@@ -1,0 +1,2 @@
+# Not reachable from the web (for Apache hosting such as InfinityFree)
+Require all denied

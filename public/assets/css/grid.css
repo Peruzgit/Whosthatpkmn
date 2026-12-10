@@ -1,0 +1,33 @@
+/* Grid minigame: 4×4 layout (headers + 3×3 cells) and the Pokémon picker */
+.grid{display:grid;grid-template-columns:minmax(70px,.8fr) repeat(3,minmax(0,1fr));gap:8px;max-width:560px;margin:0 auto}
+.col-head,.row-head{display:flex;align-items:center;justify-content:center;text-align:center;padding:4px}
+.crit{display:inline-block;font-weight:700;font-size:.9rem;line-height:1.25}
+.crit.type{padding:3px 10px;border-radius:999px;color:#fff;text-shadow:0 1px 2px #0009;box-shadow:inset 0 -2px 0 #0003}
+
+.cell{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px;
+border-radius:14px;background:var(--panel);border:2px solid var(--line);font:inherit;color:var(--text);min-width:0}
+.cell.empty{cursor:pointer}
+.cell.empty:hover,.cell.empty:focus-visible{border-color:var(--accent);background:#2b303c;outline:none}
+.cell .plus{font-size:2rem;color:var(--muted);font-weight:300}
+.cell b{font-size:1.4rem}
+.cell small{font-size:.78rem;color:var(--muted);font-weight:700}
+.cell.filled{border-color:var(--ok);background:#1d3326}
+.cell.filled img,.cell.missed img{width:70%;max-width:96px;image-rendering:pixelated}
+.cell span{font-size:.8rem;font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cell.missed{border-style:dashed;border-color:var(--no)}
+.cell.missed span{color:var(--muted)}
+.cell.good{animation:pop .35s both}
+.cell.bad{animation:shake .4s;border-color:var(--no)}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+
+.last-msg{text-align:center;font-weight:700;min-height:1.4em;margin:0 0 12px}
+.last-msg.right{color:#7fe0a4}
+.last-msg.wrong{color:#ff8a80}
+html.cb .last-msg.right{color:#7db8f0}
+html.cb .last-msg.wrong{color:#f0a868}
+
+.pick{width:min(460px,calc(100vw - 24px));overflow:visible}
+.pick h2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;font-size:1.05rem;margin:0 0 14px}
+.pick .x{color:var(--muted)}
+.pick form{text-align:right;margin-top:14px}
+@media (max-width:520px){.crit{font-size:.75rem}.grid{gap:5px}}

@@ -1,0 +1,2 @@
+# Apache (hosting): our own "page not found".
+ErrorDocument 404 /404.php

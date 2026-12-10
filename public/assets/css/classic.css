@@ -1,0 +1,12 @@
+/* Classic minigame: the table of guesses */
+.board{overflow-x:auto;margin-top:16px}
+.row{display:grid;grid-template-columns:repeat(8,minmax(78px,1fr));gap:6px;margin-bottom:6px;min-width:660px}
+.row.head div{font-size:.85rem;font-weight:700;color:var(--text);text-align:center;border-bottom:2px solid var(--muted);padding-bottom:4px}
+.cell{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+border-radius:10px;font-weight:700;font-size:.92rem;padding:4px;border:2px solid #0003;
+animation:flip .45s both;text-shadow:0 1px 2px #0009}
+.cell.poke{background:var(--panel);border-color:var(--line)}
+.cell.poke img{width:72px;height:72px;image-rendering:pixelated}
+.cell.ok{background:var(--ok)}.cell.part{background:var(--part)}.cell.no{background:var(--no)}
+.cell .arrow{font-size:1.2rem;line-height:1}
+@keyframes flip{from{transform:rotateX(90deg);opacity:0}to{transform:none;opacity:1}}
