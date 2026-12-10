@@ -175,11 +175,17 @@ il server legge `public/classic/`. `src/`, `data/`, `storage/` restano irraggiun
 In locale ddev usa nginx con `public/` come radice e ignora quel file.
 
 ### Ogni volta che vuoi aggiornare il sito online
-1. `bash tools/build_deploy.sh` → prepara `build/htdocs/` con solo i file da caricare
-   (senza sessioni e chiave segreta locali, strumenti, README, ddev).
-2. Con FileZilla (FTP) carica il **contenuto** di `build/htdocs/` dentro `htdocs/` dell'hosting, sovrascrivendo.
-   - Se hai cambiato solo testi o codice basta caricare `src/` e/o `public/`.
-   - **Non cancellare** `storage/` sul server: lì ci sono le partite dei giocatori e la chiave delle sfide.
+Da PowerShell scrivi `wsl` per entrare in Linux, poi:
+```bash
+cd ~/lorenzo/pkdle
+git add . && git commit -m "cosa hai cambiato" && git push    # 1. salva su GitHub
+bash tools/build_deploy.sh                                     # 2. prepara build/htdocs
+python3 tools/upload_ftp.py                                    # 3. carica SOLO i file cambiati (chiede la password FTP)
+```
+- `upload_ftp.py` ricorda cosa ha già caricato (`build/uploaded.json`); con `--all` ricarica tutto.
+- Host e utente FTP stanno in `deploy.ini` (non va su git); la password la chiede ogni volta.
+- Non cancella mai nulla sul server: `storage/` (giocatori, chiave delle sfide, statistiche) resta al sicuro.
+- In alternativa puoi caricare `build/htdocs` con FileZilla, sempre senza cancellare `storage/`.
 
 ### Requisiti
 - **PHP 8.2 o superiore** (usa `Random\Randomizer`), con **GD con supporto WebP** (per la Silhouette).
@@ -190,6 +196,13 @@ In locale ddev usa nginx con `public/` come radice e ignora quel file.
 - Questi indirizzi devono dare **errore** (403 o 404), mai il contenuto:
   `/data/pokemon.json`, `/storage/secret.key`, `/src/config.php`.
 - Una risposta in un gioco funziona e la Silhouette mostra l'immagine.
+
+## Statistiche del sito (/admin/)
+Pagina privata con giocatori e partite al giorno, per gioco. I dati sono in `storage/analytics/` (un file al giorno,
+solo conteggi anonimi) e li scrive `src/Analytics.php`.
+- Impostare o cambiare la password: `ddev exec php tools/admin_password.php` → crea `storage/admin.hash`,
+  che va caricato sul server (lo fanno `build_deploy.sh` + `upload_ftp.py`).
+- La pagina non è collegata da nessuna parte e i motori di ricerca non la indicizzano.
 
 ## 5. Privacy, cookie e diritti
 

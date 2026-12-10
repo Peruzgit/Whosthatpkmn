@@ -306,6 +306,8 @@ return [
          for security and to run the server. These logs are handled by the host under its own privacy policy.
          Some hosts may also set their own technical cookie to protect against bots.</p>
 
+      <p>We also count, anonymously, how many rounds are played each day in each game, to see which games people like most. These counts contain no personal data or IP addresses and do not allow a player to be recognised from one day to the next.</p>
+
       <h2>External services</h2>
       <p>The pages load nothing from other sites: no third-party fonts, scripts, ads or analytics.
          The <strong>Ko-fi</strong> button is a plain link: only if you click it do you open Ko-fi's site, which has its own policy.</p>

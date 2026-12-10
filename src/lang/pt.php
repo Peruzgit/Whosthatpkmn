@@ -306,6 +306,8 @@ return [
          por segurança e para o funcionamento do servidor. Esses logs são tratados pela hospedagem conforme sua própria política de privacidade.
          Algumas hospedagens também podem definir o próprio cookie técnico para se proteger de bots.</p>
 
+      <p>Também contamos, de forma anônima, quantas partidas são jogadas por dia em cada jogo, para saber quais jogos fazem mais sucesso. Essas contagens não contêm dados pessoais nem endereços IP e não permitem reconhecer um jogador de um dia para o outro.</p>
+
       <h2>Serviços externos</h2>
       <p>As páginas não carregam nada de outros sites: nada de fontes, scripts, anúncios ou análises de terceiros.
          O botão do <strong>Ko-fi</strong> é um simples link: só se você clicar nele é que abre o site do Ko-fi, que tem sua própria política.</p>

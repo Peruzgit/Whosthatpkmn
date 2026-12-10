@@ -16,5 +16,7 @@ cp .htaccess build/htdocs/
 cp -r public src data build/htdocs/
 cp storage/.htaccess build/htdocs/storage/
 cp storage/.htaccess build/htdocs/storage/sessions/   # same "Require all denied"
+# password of the statistics page, if set (tools/admin_password.php)
+[ -f storage/admin.hash ] && cp storage/admin.hash build/htdocs/storage/
 
 echo "Ready: build/htdocs ($(find build/htdocs -type f | wc -l) files, $(du -sh build/htdocs | cut -f1))"

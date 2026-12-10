@@ -306,6 +306,8 @@ return [
          aus Sicherheitsgründen und für den Serverbetrieb. Diese Protokolle verarbeitet der Anbieter nach seiner eigenen Datenschutzerklärung.
          Manche Anbieter setzen außerdem ein eigenes technisches Cookie zum Schutz vor Bots.</p>
 
+      <p>Außerdem zählen wir anonym, wie viele Runden pro Tag in jedem Spiel gespielt werden, um zu sehen, welche Spiele am beliebtesten sind. Diese Zähler enthalten keine personenbezogenen Daten und keine IP-Adressen und erlauben es nicht, einen Spieler von einem Tag zum nächsten wiederzuerkennen.</p>
+
       <h2>Externe Dienste</h2>
       <p>Die Seiten laden nichts von anderen Websites: keine Schriftarten, Skripte, Werbung oder Analysedienste von Dritten.
          Der <strong>Ko-fi</strong>-Button ist ein einfacher Link: Nur wenn du darauf klickst, öffnest du die Website von Ko-fi, für die deren eigene Richtlinien gelten.</p>

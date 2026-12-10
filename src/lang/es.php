@@ -306,6 +306,8 @@ return [
          por seguridad y para el funcionamiento del servidor. Estos registros los gestiona el proveedor según su propia política de privacidad.
          Algunos proveedores también pueden instalar su propia cookie técnica para protegerse de los bots.</p>
 
+      <p>También contamos, de forma anónima, cuántas partidas se juegan cada día en cada juego, para saber qué juegos gustan más. Estos recuentos no contienen datos personales ni direcciones IP y no permiten reconocer a un jugador de un día para otro.</p>
+
       <h2>Servicios externos</h2>
       <p>Las páginas no cargan nada de otros sitios: ni fuentes, ni scripts, ni anuncios, ni analítica de terceros.
          El botón de <strong>Ko-fi</strong> es un simple enlace: solo si haces clic en él abres el sitio de Ko-fi, que tiene su propia política.</p>

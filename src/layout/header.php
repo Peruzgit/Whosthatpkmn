@@ -6,6 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= e($page['title'] ? $page['title'] . ' · ' . SITE_NAME : SITE_NAME . ' · Gen I–V') ?></title>
 <?php $pageUrl = site_url() . strtok($_SERVER['REQUEST_URI'] ?? '/', '?'); ?>
+<?php if ($page['noindex']): ?>
+<meta name="robots" content="noindex, nofollow">
+<?php endif; ?>
 <meta name="description" content="<?= e(t('site.description')) ?>">
 <link rel="icon" href="<?= asset('img/favicon.svg') ?>" type="image/svg+xml">
 <link rel="icon" href="<?= asset('img/favicon-32.png') ?>" type="image/png" sizes="32x32">

@@ -306,6 +306,8 @@ return [
          pour la sécurité et le fonctionnement du serveur. Ces journaux sont gérés par l'hébergeur selon sa propre politique de confidentialité.
          Certains hébergeurs peuvent aussi déposer leur propre cookie technique pour se protéger des robots.</p>
 
+      <p>Nous comptons aussi, de façon anonyme, combien de parties sont jouées chaque jour dans chaque jeu, pour savoir quels jeux plaisent le plus. Ces compteurs ne contiennent aucune donnée personnelle ni adresse IP et ne permettent pas de reconnaître un joueur d'un jour à l'autre.</p>
+
       <h2>Services externes</h2>
       <p>Les pages ne chargent rien depuis d'autres sites : ni polices, ni scripts, ni publicités, ni statistiques de tiers.
          Le bouton <strong>Ko-fi</strong> est un simple lien : c'est seulement si tu cliques dessus que tu ouvres le site de Ko-fi, qui a sa propre politique.</p>

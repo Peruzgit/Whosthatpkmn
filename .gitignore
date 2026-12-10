@@ -1,7 +1,15 @@
 # per-player data and the daily secret: never in version control
 storage/sessions/*
 storage/secret.key
+storage/admin.hash
+storage/analytics/
 !storage/sessions/.gitkeep
 
 # folder prepared for the hosting by tools/build_deploy.sh
 build/
+
+# FTP host and user for tools/upload_ftp.py (the password is asked every time)
+deploy.ini
+
+# Python cache
+__pycache__/

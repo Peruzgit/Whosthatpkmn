@@ -312,6 +312,8 @@ return [
          per sicurezza e per il funzionamento del server. Questi log sono gestiti dall'hosting secondo la sua informativa.
          Alcuni hosting possono impostare anche un loro cookie tecnico di protezione dai bot.</p>
 
+      <p>Contiamo anche, in forma anonima, quante partite si giocano ogni giorno in ogni gioco, per capire quali giochi piacciono di più. Questi conteggi non contengono dati personali né indirizzi IP e non permettono di riconoscere un giocatore da un giorno all'altro.</p>
+
       <h2>Servizi esterni</h2>
       <p>Le pagine non caricano nulla da altri siti: niente font, script, pubblicità o strumenti di analisi di terzi.
          Il pulsante <strong>Ko-fi</strong> è un semplice link: solo se lo clicchi apri il sito di Ko-fi, che ha la sua informativa.</p>

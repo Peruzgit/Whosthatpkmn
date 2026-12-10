@@ -100,7 +100,7 @@ function asset(string $path): string
 /** Render a page: $page = ['title', 'active', 'css' => [], 'js' => [], 'names' => bool], $body prints the content. */
 function render_page(array $page, callable $body): void
 {
-    $page += ['title' => null, 'active' => null, 'css' => [], 'js' => [], 'names' => false, 'status' => 200];
+    $page += ['title' => null, 'active' => null, 'css' => [], 'js' => [], 'names' => false, 'status' => 200, 'noindex' => false];
     http_response_code($page['status']);
     require ROOT_DIR . '/src/layout/header.php';
     $body();

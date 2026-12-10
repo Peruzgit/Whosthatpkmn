@@ -33,8 +33,9 @@ if (!$game || !in_array($mode, Play::MODES, true)) reply(['error' => t('err.unkn
 
 $round = &Play::round($game, $mode);
 $error = null;
+$action = $in['action'] ?? 'state';
 
-switch ($in['action'] ?? 'state') {
+switch ($action) {
     case 'state':
         break;
     case 'answer':
@@ -55,6 +56,13 @@ switch ($in['action'] ?? 'state') {
     default:
         reply(['error' => t('err.unknown_action')], 400);
 }
+
+// Owner's statistics (page /admin/): a round counts as played at its first valid answer.
+if ($action === 'answer' && $error === null && empty($round['counted'])) {
+    $round['counted'] = true;
+    Analytics::played($game, $mode);
+}
+if ($round['status'] !== 'playing' && empty($round['recorded'])) Analytics::finished($game, $mode, $round);
 
 if ($round['status'] !== 'playing') Stats::record($game, $mode, $round);
 
